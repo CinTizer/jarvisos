@@ -13,7 +13,10 @@
 - [x] X11-сессия, автовход, polybar/rofi/picom/i3 конфиги
 - [x] Синхронизация UI в образ: `build/sync_ui.sh`
 - [x] GitHub Actions: `.github/workflows/build-iso.yml`
-- [ ] Первый реальный ISO и проверка в QEMU
+- [x] Загрузчики Syslinux (BIOS) и systemd-boot (UEFI), фирменный splash
+- [x] Профиль приведён к archiso 92 (`bootmodes`, `bootstrap_packages`, mkinitcpio-archiso)
+- [x] Первый ISO собран локально: `build/out/jarvisos-*.iso` (~1.3 ГБ)
+- [ ] Проверка ISO в QEMU
 - [ ] Перенос HUD-элементов из прототипа в polybar/темы окон
 
 > Сборка требует Arch Linux или контейнера `archlinux`.
@@ -26,9 +29,12 @@ build/
   archiso/jarvis/
     profiledef.sh                 # параметры ISO
     packages.x86_64               # пакеты live-системы
-    bootstrap_packages.x86_64
+    bootstrap_packages
     pacman.conf
+    syslinux/                       # BIOS-меню и splash.png
+    efiboot/loader/                 # systemd-boot (loader.conf + entries/)
     airootfs/
+      etc/mkinitcpio.conf.d/archiso.conf
       etc/systemd/.../autologin.conf
       root/.xinitrc
       root/.config/{openbox,polybar,rofi,i3}/...
@@ -64,6 +70,10 @@ GitHub Actions запускается вручную (`workflow_dispatch`) ил�
 к артефакту, а при теге — к релизу.
 
 ## Полезное
+
+> В `pacman.conf` профиля стоит `ParallelDownloads = 1`: при 5 параллельных
+> загрузках зеркала Arch иногда обрывают крупные файлы. Зеркала закреплены
+> в `build_docker.sh`.
 
 - `jarvis-ui` — открыть интерфейс в полноэкранном Firefox.
 - `jarvis-session openbox|i3` — переключить WM для следующего входа.

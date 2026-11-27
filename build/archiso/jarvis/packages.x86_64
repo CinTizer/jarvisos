@@ -4,6 +4,11 @@ linux
 linux-firmware
 systemd
 mkinitcpio
+mkinitcpio-archiso
+mkinitcpio-nfs-utils
+nbd
+pv
+syslinux
 
 # ---- Shell and utilities ----
 bash
@@ -17,13 +22,12 @@ man-db
 
 # ---- Network ----
 networkmanager
-networkmanager-tui
 dhcpcd
 
 # ---- Fonts ----
 noto-fonts
-noto-fonts-cyrillic
 ttf-dejavu
+terminus-font
 
 # ---- Applications ----
 firefox
@@ -31,7 +35,7 @@ thunar
 kitty
 
 # ---- Graphics base ----
-xorg
+xorg-server
 xorg-xinit
 mesa
 

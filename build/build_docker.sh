@@ -12,6 +12,12 @@ docker run --rm --privileged --security-opt seccomp=unconfined \
   -w /jarvisos \
   archlinux bash -lc '
     set -e
+    # The default mirrorlist often points to slow mirrors; pin a few fast ones.
+    cat >/etc/pacman.d/mirrorlist <<EOF
+Server = https://mirrors.edge.kernel.org/archlinux/\$repo/os/\$arch
+Server = https://mirrors.kernel.org/archlinux/\$repo/os/\$arch
+Server = https://mirror.rackspace.com/archlinux/\$repo/os/\$arch
+EOF
     pacman-key --init
     pacman-key --populate archlinux
     pacman -Syy --noconfirm
