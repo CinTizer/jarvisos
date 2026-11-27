@@ -1,0 +1,13 @@
+# Build artifacts
+build/work/
+build/out/
+*.iso
+
+# Python / caches
+__pycache__/
+*.pyc
+
+# Editor / OS files
+.DS_Store
+*.swp
+*~

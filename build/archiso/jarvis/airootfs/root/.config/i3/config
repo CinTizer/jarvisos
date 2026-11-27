@@ -1,0 +1,18 @@
+# JARVIS OS — i3 alternative session
+set $mod Mod4
+font pango:Share Tech Mono 11
+
+set $bg #060d13
+set $ac #ffb63d
+set $fg #dceaf2
+
+# Polybar is the only panel; the i3 bar is intentionally not configured.
+
+bindsym $mod+Return exec kitty
+bindsym $mod+d exec rofi -show drun
+bindsym $mod+Shift+q kill
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+e exec i3-nagbar -t warning -m 'Завершить сессию JARVIS?'
+
+exec polybar jarvis &
+exec picom --config ~/.config/picom.conf &

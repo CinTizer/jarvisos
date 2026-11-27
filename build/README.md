@@ -1,0 +1,70 @@
+# JARVIS OS — сборка системы
+
+## Выбранные решения
+
+- **Графический стек:** X11 — Openbox (по умолчанию) + i3 (альтернатива), polybar, rofi, picom.
+- **Сборка ISO:** GitHub Actions через Docker-контейнер `archlinux`.
+
+## Состояние
+
+- [x] Прототип интерфейса (HTML/CSS/JS): `prototype/`
+- [x] Офисный пакет J.DOC / J.SHEET / J.PRESENT
+- [x] archiso-профиль: `build/archiso/jarvis/`
+- [x] X11-сессия, автовход, polybar/rofi/picom/i3 конфиги
+- [x] Синхронизация UI в образ: `build/sync_ui.sh`
+- [x] GitHub Actions: `.github/workflows/build-iso.yml`
+- [ ] Первый реальный ISO и проверка в QEMU
+- [ ] Перенос HUD-элементов из прототипа в polybar/темы окон
+
+> Сборка требует Arch Linux или контейнера `archlinux`.
+> Локальная машина — Ubuntu, поэтому профиль готов, но `mkarchiso` здесь недоступен.
+
+## Структура
+
+```
+build/
+  archiso/jarvis/
+    profiledef.sh                 # параметры ISO
+    packages.x86_64               # пакеты live-системы
+    bootstrap_packages.x86_64
+    pacman.conf
+    airootfs/
+      etc/systemd/.../autologin.conf
+      root/.xinitrc
+      root/.config/{openbox,polybar,rofi,i3}/...
+      root/.config/picom.conf
+      usr/local/bin/{jarvis-ui,jarvis-session}
+      usr/share/applications/jarvis-ui.desktop
+      usr/share/jarvis-ui/        # копируется из prototype/
+  sync_ui.sh                      # копирует интерфейс в образ
+  make_iso.sh                     # сборка на Arch
+  build_docker.sh                 # сборка через Docker / CI
+  work/                           # временные файлы
+  out/                            # готовые ISO
+```
+
+## Как собрать
+
+На Arch Linux:
+
+```bash
+chmod +x build/*.sh
+./build/make_iso.sh
+```
+
+Через Docker локально или в CI:
+
+```bash
+chmod +x build/*.sh
+./build/build_docker.sh
+```
+
+GitHub Actions запускается вручную (`workflow_dispatch`) или при пуше в `main`
+с изменениями в `prototype/`, `build/` или самом workflow. ISO прикрепляется
+к артефакту, а при теге — к релизу.
+
+## Полезное
+
+- `jarvis-ui` — открыть интерфейс в полноэкранном Firefox.
+- `jarvis-session openbox|i3` — переключить WM для следующего входа.
+- После сборки: `qemu-system-x86_64 -m 2048 -cdrom build/out/jarvisos-*.iso`.

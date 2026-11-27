@@ -1,0 +1,41 @@
+name: Build JARVIS OS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'prototype/**'
+      - 'build/**'
+      - '.github/workflows/build-iso.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build ISO in Arch Linux container
+        run: bash build/build_docker.sh
+
+      - name: List artifacts
+        run: ls -lh build/out/
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvisos-iso
+          path: build/out/*.iso
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach ISO to GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/out/*.iso

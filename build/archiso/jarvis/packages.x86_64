@@ -1,0 +1,52 @@
+# ---- Base system ----
+base
+linux
+linux-firmware
+systemd
+mkinitcpio
+
+# ---- Shell and utilities ----
+bash
+nano
+git
+curl
+wget
+which
+less
+man-db
+
+# ---- Network ----
+networkmanager
+networkmanager-tui
+dhcpcd
+
+# ---- Fonts ----
+noto-fonts
+noto-fonts-cyrillic
+ttf-dejavu
+
+# ---- Applications ----
+firefox
+thunar
+kitty
+
+# ---- Graphics base ----
+xorg
+xorg-xinit
+mesa
+
+# ---- X11 desktop stack (chosen: Openbox + i3 + polybar) ----
+openbox
+i3-wm
+polybar
+rofi
+picom
+xorg-xsetroot
+xorg-xrandr
+xdotool
+wmctrl
+arandr
+lxappearance
+adwaita-icon-theme
+python
+python-gobject

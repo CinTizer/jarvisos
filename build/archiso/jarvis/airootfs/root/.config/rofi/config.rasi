@@ -1,0 +1,35 @@
+* {
+  background:    #060d13;
+  background-alt:#0a151d;
+  foreground:    #dceaf2;
+  selected:      #ffb63d;
+  active:        #48e2ff;
+  urgent:        #ff5468;
+  border:        #ffb63d;
+}
+
+configuration {
+  modi: "drun,run,window";
+  show-icons: true;
+  font: "Share Tech Mono 12";
+  drun-display-format: "{name}";
+}
+
+window {
+  width: 620;
+  border: 1px;
+  border-color: @border;
+  background-color: @background;
+}
+
+inputbar {
+  children: [prompt, entry];
+  padding: 12px;
+  background-color: @background-alt;
+}
+
+prompt { text: "JARVIS ›"; text-color: @selected; }
+entry { placeholder: "Команда или приложение..."; }
+listview { lines: 8; spacing: 2px; }
+element { padding: 8px; }
+element.selected { background-color: @selected; text-color: @background; }

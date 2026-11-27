@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=JARVIS Interface
+Name[ru]=Интерфейс JARVIS
+Comment=Holographic desktop prototype
+Comment[ru]=Голографический прототип рабочего стола
+Exec=jarvis-ui
+Icon=preferences-system
+Terminal=false
+Categories=Utility;

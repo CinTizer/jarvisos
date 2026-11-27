@@ -1,0 +1,4 @@
+# JARVIS OS — Openbox autostart
+polybar jarvis &
+picom --config "$HOME/.config/picom.conf" &
+xsetroot -solid '#04070b' &

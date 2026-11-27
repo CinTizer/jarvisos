@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <resistance>
+    <strength>10</strength>
+    <screen_edge_strength>20</screen_edge_strength>
+  </resistance>
+
+  <focus>
+    <newWindowActivate>yes</newWindowActivate>
+    <focusNewWindows>yes</focusNewWindows>
+  </focus>
+
+  <theme>
+    <name>Default</name>
+    <titleLayout>NLIMC</titleLayout>
+    <keepBorder>yes</keepBorder>
+    <animateIconify>yes</animateIconify>
+    <font place="ActiveWindow"><name>Share Tech Mono</name><size>10</size></font>
+    <font place="InactiveWindow"><name>Share Tech Mono</name><size>10</size></font>
+    <font place="MenuHeader"><name>Orbitron</name><size>10</size></font>
+    <font place="MenuItem"><name>Rajdhani</name><size>11</size></font>
+    <colors>
+      <color name="window.active.border.color">#ffb63d</color>
+      <color name="window.inactive.border.color">#2a2315</color>
+      <color name="window.active.title.bg.color">#060d13</color>
+      <color name="window.inactive.title.bg.color">#04070b</color>
+      <color name="window.active.label.text.color">#ffe0a3</color>
+      <color name="window.inactive.label.text.color">#7892a4</color>
+      <color name="menu.items.bg.color">#060d13</color>
+      <color name="menu.items.text.color">#dceaf2</color>
+    </colors>
+  </theme>
+
+  <keyboard>
+    <keybind key="W-Return"><action name="Execute"><command>kitty</command></action></keybind>
+    <keybind key="W-d"><action name="Execute"><command>rofi -show drun</command></action></keybind>
+    <keybind key="W-space"><action name="Execute"><command>rofi -show window</command></action></keybind>
+    <keybind key="W-f"><action name="ToggleFullscreen"/></keybind>
+    <keybind key="A-F10"><action name="Maximize"/></keybind>
+    <keybind key="A-F9"><action name="Iconify"/></keybind>
+    <keybind key="W-c"><action name="Close"/></keybind>
+    <keybind key="W-u"><action name="Execute"><command>jarvis-ui</command></action></keybind>
+  </keyboard>
+
+  <mouse>
+    <context name="Frame">
+      <mousebind button="Left" action="Drag"><action name="Move"/></mousebind>
+    </context>
+    <context name="Titlebar">
+      <mousebind button="Left" action="Drag"><action name="Move"/></mousebind>
+      <mousebind button="Double" action="Press"><action name="Maximize"/></mousebind>
+    </context>
+  </mouse>
+</openbox_config>

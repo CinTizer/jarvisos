@@ -1,0 +1,8 @@
+#!/bin/sh
+# Switch the next X11 session between Openbox and i3.
+case "${1:-}" in
+  i3)     echo i3 > "$HOME/.jarvis-session" ;;
+  openbox) echo openbox > "$HOME/.jarvis-session" ;;
+  *)      echo "Usage: jarvis-session openbox|i3" >&2; exit 1 ;;
+esac
+echo "Сессия: $(cat "$HOME/.jarvis-session"). Выйдите и войдите снова."
