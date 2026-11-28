@@ -27,11 +27,12 @@ jobs:
       - name: List artifacts
         run: ls -lh build/out/
 
+      # build/out is created by root inside the build container, so the runner
+      # user cannot write there. Keep checksums in the writable workspace root.
       - name: Generate checksums for release notes
         run: |
-          cd build/out
-          sha256sum *.iso > sha256sums.txt
-          cat sha256sums.txt >> "$GITHUB_WORKSPACE/RELEASE.md"
+          sha256sum build/out/*.iso > sha256sums.txt
+          cat sha256sums.txt >> RELEASE.md
 
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
@@ -39,7 +40,7 @@ jobs:
           name: jarvisos-iso
           path: |
             build/out/*.iso
-            build/out/sha256sums.txt
+            sha256sums.txt
           if-no-files-found: error
           retention-days: 30
 
@@ -50,5 +51,5 @@ jobs:
           body_path: RELEASE.md
           files: |
             build/out/*.iso
-            build/out/sha256sums.txt
+            sha256sums.txt
           generate_release_notes: false
