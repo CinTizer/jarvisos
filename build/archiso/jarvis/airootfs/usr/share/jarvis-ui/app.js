@@ -592,6 +592,7 @@ setTimeout(() => {
   if ($('#desktop').classList.contains('is-ready')) toast('J.A.R.V.I.S. ONLINE // ВСЕ СИСТЕМЫ В НОРМЕ', 4200);
 }, 4200);
 
-/* deep links for previews: ?noboot&office / ?noboot&doc / ?noboot&sheet / ?noboot&pres */
+/* deep links for desktop launchers: ?noboot&office, ?noboot&store, etc. */
 const previewParams = new URLSearchParams(location.search);
-['office','doc','sheet','pres'].forEach(t => { if (previewParams.has(t)) openWindow(t); });
+['browser','files','store','office','doc','sheet','pres','terminal','settings','trash','core','diag']
+  .forEach(t => { if (previewParams.has(t)) openWindow(t); });

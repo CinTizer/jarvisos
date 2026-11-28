@@ -1,4 +1,8 @@
 # JARVIS OS — Openbox autostart
+# pcmanfm must draw the desktop before polybar/picom attach to the root
+# window; starting them together makes desktop icons disappear.
+pcmanfm --desktop &
+sleep 4
 polybar jarvis &
+sleep 2
 picom --config "$HOME/.config/picom.conf" &
-xsetroot -solid '#04070b' &

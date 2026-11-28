@@ -14,5 +14,6 @@ bindsym $mod+Shift+q kill
 bindsym $mod+f fullscreen toggle
 bindsym $mod+Shift+e exec i3-nagbar -t warning -m 'Завершить сессию JARVIS?'
 
-exec polybar jarvis &
-exec picom --config ~/.config/picom.conf &
+exec --no-startup-id pcmanfm --desktop
+exec --no-startup-id sleep 4 && polybar jarvis &
+exec --no-startup-id sleep 6 && picom --config ~/.config/picom.conf &

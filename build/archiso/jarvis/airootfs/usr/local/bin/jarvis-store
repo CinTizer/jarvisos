@@ -1,0 +1,3 @@
+#!/bin/sh
+# Open the JARVIS application store prototype in kiosk mode.
+exec firefox --kiosk --new-window "file:///usr/share/jarvis-ui/index.html?noboot&store"

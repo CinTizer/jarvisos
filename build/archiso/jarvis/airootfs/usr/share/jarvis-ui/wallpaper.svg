@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="bg" cx="66%" cy="50%" r="75%">
+      <stop offset="0" stop-color="#0a1820"/>
+      <stop offset="55%" stop-color="#050c12"/>
+      <stop offset="100%" stop-color="#020406"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#fff8e6" stop-opacity=".95"/>
+      <stop offset="35%" stop-color="#ffb63d" stop-opacity=".85"/>
+      <stop offset="80%" stop-color="#ff8a1f" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#ff8a1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#48e2ff" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#ffb63d" stop-opacity=".05"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="72" height="62.35" patternUnits="userSpaceOnUse">
+      <path d="M18 0 L54 0 L72 31.18 L54 62.35 L18 62.35 L0 31.18 Z" fill="none" stroke="url(#hex)" stroke-width="1"/>
+      <circle cx="0" cy="31.18" r="1.2" fill="#48e2ff" opacity=".08"/>
+      <circle cx="72" cy="31.18" r="1.2" fill="#48e2ff" opacity=".08"/>
+    </pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#48e2ff" opacity=".025"/>
+    </pattern>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#grid)" opacity=".55"/>
+  <rect width="1920" height="1080" fill="url(#scan)"/>
+
+  <!-- arc reactor, shifted right to leave room for desktop icons -->
+  <g transform="translate(1290 545)" fill="none">
+    <circle r="330" stroke="#48e2ff" stroke-width="1" stroke-dasharray="2 14" opacity=".25"/>
+    <circle r="300" stroke="#ffb63d" stroke-width="1.5" stroke-dasharray="120 32 18 32" opacity=".45" filter="url(#glow)"/>
+    <circle r="268" stroke="#48e2ff" stroke-width="2" stroke-dasharray="70 24" opacity=".35"/>
+    <circle r="238" stroke="#ffb63d" stroke-width="1" stroke-dasharray="3 11" opacity=".30"/>
+    <polygon points="0,-205 178,-102 178,102 0,205 -178,102 -178,-102" stroke="#ffb63d" stroke-width="2" opacity=".28"/>
+    <polygon points="0,-185 160,-92 160,92 0,185 -160,92 -160,-92" stroke="#48e2ff" stroke-width="1.5" opacity=".22"/>
+    <circle r="150" fill="url(#core)" filter="url(#glow)" stroke="none"/>
+    <circle r="118" stroke="#ffb63d" stroke-width="3" stroke-dasharray="28 10 6 10" opacity=".8"/>
+    <circle r="86" stroke="#48e2ff" stroke-width="2" stroke-dasharray="4 9" opacity=".55"/>
+    <polygon points="0,-52 45,-26 45,26 0,52 -45,26 -45,-26" fill="url(#core)" stroke="#ffb63d" stroke-width="2" opacity=".9"/>
+    <circle r="12" fill="#fff8e6" stroke="none" filter="url(#glow)"/>
+  </g>
+
+  <!-- corner HUD marks -->
+  <g stroke="#ffb63d" stroke-width="2" opacity=".35" fill="none">
+    <path d="M40 80 V40 H100"/>
+    <path d="M1880 80 V40 H1820"/>
+    <path d="M40 1000 V1040 H100"/>
+    <path d="M1880 1000 V1040 H1820"/>
+  </g>
+  <text x="60" y="1030" fill="#48e2ff" opacity=".28" font-family="monospace" font-size="14" letter-spacing="4">STARK INDUSTRIES // ARK-9</text>
+</svg>

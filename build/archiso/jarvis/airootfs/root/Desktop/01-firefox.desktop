@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox
+Name[ru]=Браузер
+Comment=STARK PORTAL
+Exec=firefox
+Icon=/usr/share/icons/jarvis/firefox.svg
+Terminal=false
+Categories=Network;

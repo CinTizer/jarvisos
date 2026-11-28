@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Name[ru]=Настройки
+Comment=System appearance and settings
+Exec=lxappearance
+Icon=/usr/share/icons/jarvis/settings.svg
+Terminal=false
+Categories=Settings;

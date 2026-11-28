@@ -1,0 +1,3 @@
+#!/bin/sh
+# Open the J.DOC / J.SHEET / J.PRESENT hub in kiosk mode.
+exec firefox --kiosk --new-window "file:///usr/share/jarvis-ui/index.html?noboot&office"

@@ -1,6 +1,7 @@
 # Build artifacts
 build/work/
 build/out/
+build/.pacman-cache/
 *.iso
 
 # Python / caches

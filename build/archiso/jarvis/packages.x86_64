@@ -32,6 +32,7 @@ terminus-font
 # ---- Applications ----
 firefox
 thunar
+pcmanfm
 kitty
 
 # ---- Graphics base ----

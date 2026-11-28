@@ -4,11 +4,14 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CACHE="$ROOT/build/.pacman-cache"
+mkdir -p "$CACHE"
 
 bash "$ROOT/build/sync_ui.sh"
 
 docker run --rm --privileged --security-opt seccomp=unconfined \
   -v "$ROOT":/jarvisos \
+  -v "$CACHE":/var/cache/pacman/pkg \
   -w /jarvisos \
   archlinux bash -lc '
     set -e
@@ -17,7 +20,9 @@ docker run --rm --privileged --security-opt seccomp=unconfined \
 Server = https://mirrors.edge.kernel.org/archlinux/\$repo/os/\$arch
 Server = https://mirrors.kernel.org/archlinux/\$repo/os/\$arch
 Server = https://mirror.rackspace.com/archlinux/\$repo/os/\$arch
+Server = https://mirror.arizona.edu/archlinux/\$repo/os/\$arch
 EOF
+    sed -i "/\[options\]/a DisableDownloadTimeout" /etc/pacman.conf
     pacman-key --init
     pacman-key --populate archlinux
     pacman -Syy --noconfirm

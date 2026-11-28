@@ -75,6 +75,9 @@ GitHub Actions запускается вручную (`workflow_dispatch`) ил�
 > загрузках зеркала Arch иногда обрывают крупные файлы. Зеркала закреплены
 > в `build_docker.sh`.
 
+> `systemd-firstboot.service` замаскирован: иначе при `machine-id = uninitialized`
+> live-система останавливается с запросом часового пояса вместо автологина.
+
 - `jarvis-ui` — открыть интерфейс в полноэкранном Firefox.
 - `jarvis-session openbox|i3` — переключить WM для следующего входа.
 - После сборки: `qemu-system-x86_64 -m 2048 -cdrom build/out/jarvisos-*.iso`.

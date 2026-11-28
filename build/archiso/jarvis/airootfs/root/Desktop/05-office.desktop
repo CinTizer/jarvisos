@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=JARVIS Office
+Name[ru]=Офис
+Comment=J.DOC / J.SHEET / J.PRESENT
+Exec=jarvis-office
+Icon=/usr/share/icons/jarvis/office.svg
+Terminal=false
+Categories=Office;

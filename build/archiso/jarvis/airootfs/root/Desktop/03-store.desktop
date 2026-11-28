@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=App Store
+Name[ru]=Магазин
+Comment=JARVIS applications
+Exec=jarvis-store
+Icon=/usr/share/icons/jarvis/store.svg
+Terminal=false
+Categories=System;

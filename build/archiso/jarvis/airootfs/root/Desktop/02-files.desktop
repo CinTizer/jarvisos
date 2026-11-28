@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+Name[ru]=Проводник
+Comment=File manager
+Exec=thunar
+Icon=/usr/share/icons/jarvis/files.svg
+Terminal=false
+Categories=System;FileManager;

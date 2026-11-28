@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Name[ru]=Терминал
+Comment=Kitty terminal
+Exec=kitty
+Icon=/usr/share/icons/jarvis/terminal.svg
+Terminal=false
+Categories=System;TerminalEmulator;
