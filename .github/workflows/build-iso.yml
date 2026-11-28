@@ -29,9 +29,11 @@ jobs:
 
       # build/out is created by root inside the build container, so the runner
       # user cannot write there. Keep checksums in the writable workspace root.
+      # Use bare ISO names so `sha256sum -c sha256sums.txt` works for users
+      # who download both files into the same directory.
       - name: Generate checksums for release notes
         run: |
-          sha256sum build/out/*.iso > sha256sums.txt
+          (cd build/out && sha256sum *.iso) > sha256sums.txt
           cat sha256sums.txt >> RELEASE.md
 
       - name: Upload ISO artifact
