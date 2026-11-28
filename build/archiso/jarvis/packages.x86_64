@@ -19,6 +19,7 @@ wget
 which
 less
 man-db
+archinstall
 
 # ---- Network ----
 networkmanager

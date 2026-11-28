@@ -15,12 +15,13 @@ Live ISO на базе Arch Linux с интерфейсом в стиле Тон
 
 [⬇️ Скачать ISO](https://github.com/CinTizer/jarvisos/releases/latest) ·
 [Быстрый старт](#quick-start) ·
+[Установка](#install) ·
 [Сборка](#build) ·
 [Управление](#controls)
 
 <img src="docs/desktop.png" alt="Рабочий стол JARVIS OS" width="920">
 
-<sub>Живой рабочий стол: polybar, шесть фирменных ярлыков, тёмная тема и иконки в стиле Старка.</sub>
+<sub>Живой рабочий стол: polybar, фирменные ярлыки, тёмная тема и иконки в стиле Старка.</sub>
 
 </div>
 
@@ -44,9 +45,11 @@ JARVIS OS — это не дистрибутив «на каждый день»,
 
 | 🖥️ **HUD в стиле Старка** | 🗂️ **Рабочий стол с иконками** | 📑 **JARVIS Office** |
 |:---:|:---:|:---:|
-| Графитовая палитра, золотое свечение, дуги реактора и hex-сетка. | Firefox, Проводник, Магазин, Терминал, Офис и Настройки. | J.DOC, J.SHEET, J.PRESENT и общий хаб приложений. |
-| ⌨️ **Два Window Manager** | 🚀 **BIOS и UEFI** | 🤖 **CI-сборка** |
-| Openbox по умолчанию, i3 включается одной командой. | Syslinux и systemd-boot с фирменным splash. | Тег `v*` → ISO автоматически прикрепляется к релизу. |
+| Графитовая палитра, золотое свечение, дуги реактора и hex-сетка. | Firefox, Проводник, Магазин, Терминал, Офис, Настройки и Install JARVIS. | J.DOC, J.SHEET, J.PRESENT и общий хаб приложений. |
+| ⌨️ **Два Window Manager** | 🚀 **BIOS и UEFI** | 💾 **Установка на диск** |
+| Openbox по умолчанию, i3 выбирается в меню сессий. | Syslinux и systemd-boot с фирменным splash. | Archinstall с готовым конфигом и JARVIS POST-скриптом. |
+| 🔐 **Проверенный образ** | 🧩 **Расширяемый профиль** | 🤖 **CI-сборка** |
+| `sha256sums.txt` прикрепляется к каждому релизу. | Профиль archiso 92, всё в исходниках. | Тег `v*` → ISO и суммы автоматически в релизе. |
 
 <a id="screenshots"></a>
 
@@ -65,19 +68,19 @@ JARVIS OS — это не дистрибутив «на каждый день»,
 
 ### 1. Скачайте и проверьте образ
 
+Скачайте ISO и `sha256sums.txt` со [страницы последнего релиза](https://github.com/CinTizer/jarvisos/releases/latest),
+затем в каталоге с файлами выполните:
+
 ```bash
-curl -L -O https://github.com/CinTizer/jarvisos/releases/download/v2026.11.28/jarvisos-2026.11.28-x86_64.iso
-sha256sum jarvisos-2026.11.28-x86_64.iso
-# c055eec85ac7921c49e07077eec5628c4f08d47b9a671bb193542af7453d6d3a
+sha256sum -c sha256sums.txt
 ```
 
-Контрольная сумма приведена для релиза `v2026.11.28`. Для других версий
-сверяйтесь с описанием соответствующих релизов.
+Файл сумм генерируется CI при сборке, поэтому всегда соответствует конкретному образу.
 
 ### 2. Запишите на флешку
 
 ```bash
-sudo dd if=jarvisos-2026.11.28-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+sudo dd if=jarvisos-*.iso of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
 > ⚠️ Вместо `/dev/sdX` укажите своё устройство. **Все данные на нём будут удалены.**
@@ -96,10 +99,28 @@ sudo dd if=jarvisos-2026.11.28-x86_64.iso of=/dev/sdX bs=4M status=progress conv
 | `jarvis-ui` | Основной интерфейс JARVIS в полноэкранном Firefox |
 | `jarvis-office` | Хаб J.DOC / J.SHEET / J.PRESENT |
 | `jarvis-store` | Прототип магазина приложений |
-| `jarvis-session i3` | Переключить следующую сессию на i3 |
+| `jarvis-install` | Запустить установку на диск через archinstall |
+| `jarvis-session i3` | Переключить следующую live-сессию на i3 |
 | `jarvis-session openbox` | Вернуть Openbox (по умолчанию) |
 
 Сеть поднимается через NetworkManager; в live-образе доступен `nmcli`.
+
+---
+
+<a id="install"></a>
+
+## 💾 Установка на диск
+
+Откройте на рабочем столе **Install JARVIS** или выполните `jarvis-install`.
+Дальше работает обычный archinstall: вы выбираете диск, пользователя и пароль,
+а всё остальное уже прописано в конфиге образа:
+
+- GRUB (BIOS и UEFI), русская локаль, NetworkManager и NTP;
+- X11-стек (Openbox, i3, polybar, rofi, picom), Firefox, Kitty, PCManFM и офис;
+- POST-скрипт клонирует репозиторий и раскладывает UI, иконки и конфиги по системе;
+- вход через LightDM с выбором сессии **JARVIS OS (Openbox)** или **JARVIS OS (i3)**.
+
+> ⚠️ Установщик стирает выбранный диск. Проверьте устройство перед подтверждением.
 
 ---
 
@@ -133,7 +154,7 @@ sudo dd if=jarvisos-2026.11.28-x86_64.iso of=/dev/sdX bs=4M status=progress conv
 ### Через GitHub Actions
 
 - **push** в `main` с изменениями в `prototype/`, `build/` или workflow → ISO в артефактах (30 дней).
-- **push** тега `v*` → ISO прикрепляется к GitHub Release.
+- **push** тега `v*` → ISO и `sha256sums.txt` прикрепляются к GitHub Release.
 - Ручной запуск доступен через **Actions → Build JARVIS OS ISO → Run workflow**.
 
 ### Локально
@@ -173,6 +194,7 @@ cd jarvisos
 │   └── app.js
 ├── docs/                          # Скриншоты для README и релиза
 ├── build/
+│   ├── install/                   # конфиг archinstall и POST-скрипт
 │   ├── archiso/jarvis/            # archiso-профиль live-образа
 │   │   ├── profiledef.sh
 │   │   ├── packages.x86_64
@@ -190,10 +212,11 @@ cd jarvisos
 
 ## 📝 Заметки
 
-- Это **live-образ**: установщик на диск пока не входит в состав ISO.
-- Сессия запускается от `root` — для демонстрационного образа это ожидаемо.
+- Live-сессия запускается от `root` — для демонстрационного образа это ожидаемо.
+- Установленная система работает от обычного пользователя и входит через LightDM.
 - Размер ISO — около 1,3 ГБ; для записи понадобится флешка от 2 ГБ.
-- Проверено в QEMU: загрузка, рабочий стол, polybar и все шесть иконок.
+- Предыдущий образ проверен в QEMU: загрузка, рабочий стол, polybar и иконки. Сборка с установщиком ожидает проверки.
+- Установка на диск добавляет седьмой ярлык **Install JARVIS**; после установки он не копируется.
 
 ---
 

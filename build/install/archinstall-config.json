@@ -1,0 +1,92 @@
+{
+  "archinstall-language": "English",
+  "bootloader_config": {
+    "bootloader": "grub",
+    "uki": false,
+    "removable": false
+  },
+  "custom_commands": [
+    "git clone --depth 1 --branch v2026.11.28.1 https://github.com/CinTizer/jarvisos.git /opt/jarvisos && bash /opt/jarvisos/build/install/jarvis-post-install.sh"
+  ],
+  "debug": false,
+  "hostname": "jarvisos",
+  "kernels": [
+    "linux"
+  ],
+  "locale_config": {
+    "kb_layout": "ru",
+    "sys_enc": "UTF-8",
+    "sys_lang": "ru_RU"
+  },
+  "mirror_config": {
+    "mirror_regions": {
+      "Worldwide": [
+        "https://geo.mirror.pkgbuild.com/$repo/os/$arch"
+      ]
+    }
+  },
+  "ntp": true,
+  "packages": [
+    "base",
+    "linux",
+    "linux-firmware",
+    "networkmanager",
+    "dhcpcd",
+    "nano",
+    "git",
+    "curl",
+    "wget",
+    "which",
+    "less",
+    "man-db",
+    "python",
+    "python-gobject",
+    "xdg-utils",
+    "xdg-user-dirs",
+    "shared-mime-info",
+    "pipewire",
+    "pipewire-alsa",
+    "pipewire-pulse",
+    "wireplumber",
+    "xorg-server",
+    "xorg-xinit",
+    "mesa",
+    "openbox",
+    "i3-wm",
+    "polybar",
+    "rofi",
+    "picom",
+    "xorg-xsetroot",
+    "xorg-xrandr",
+    "xdotool",
+    "wmctrl",
+    "arandr",
+    "lxappearance",
+    "adwaita-icon-theme",
+    "noto-fonts",
+    "ttf-dejavu",
+    "terminus-font",
+    "firefox",
+    "thunar",
+    "pcmanfm",
+    "kitty",
+    "lightdm",
+    "lightdm-gtk-greeter"
+  ],
+  "pacman_config": {
+    "color": false,
+    "parallel_downloads": 1
+  },
+  "profile_config": null,
+  "script": "guided",
+  "services": [
+    "NetworkManager.service",
+    "lightdm.service"
+  ],
+  "silent": false,
+  "swap": {
+    "enabled": true,
+    "algorithm": "zstd"
+  },
+  "timezone": "Europe/Moscow"
+}

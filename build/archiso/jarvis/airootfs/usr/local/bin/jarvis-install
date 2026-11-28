@@ -1,0 +1,3 @@
+#!/bin/sh
+# Guided installation of JARVIS OS on a disk using archinstall.
+exec kitty -e archinstall --config /usr/share/jarvis-install/archinstall-config.json

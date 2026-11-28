@@ -27,11 +27,19 @@ jobs:
       - name: List artifacts
         run: ls -lh build/out/
 
+      - name: Generate checksums for release notes
+        run: |
+          cd build/out
+          sha256sum *.iso > sha256sums.txt
+          cat sha256sums.txt >> "$GITHUB_WORKSPACE/RELEASE.md"
+
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
           name: jarvisos-iso
-          path: build/out/*.iso
+          path: |
+            build/out/*.iso
+            build/out/sha256sums.txt
           if-no-files-found: error
           retention-days: 30
 
@@ -40,5 +48,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           body_path: RELEASE.md
-          files: build/out/*.iso
+          files: |
+            build/out/*.iso
+            build/out/sha256sums.txt
           generate_release_notes: false

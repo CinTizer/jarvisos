@@ -1,0 +1,12 @@
+#!/bin/sh
+# Xsession entry point for installed systems.
+# Usage: jarvis-start [openbox|i3]
+export LANG="${LANG:-ru_RU.UTF-8}"
+export XDG_CONFIG_HOME="$HOME/.config"
+
+xsetroot -solid '#04070b'
+
+case "${1:-openbox}" in
+  i3)     exec i3 ;;
+  *)      exec openbox-session ;;
+esac

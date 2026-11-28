@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install JARVIS
+Name[ru]=Установить JARVIS
+Comment=Install JARVIS OS on disk
+Exec=jarvis-install
+Icon=/usr/share/icons/jarvis/install.svg
+Terminal=false
+Categories=System;
