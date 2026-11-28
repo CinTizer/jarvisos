@@ -1,5 +1,7 @@
 # JARVIS OS — сборка системы
 
+Обзор проекта и скриншоты — в [корневом README](../README.md).
+
 ## Выбранные решения
 
 - **Графический стек:** X11 — Openbox (по умолчанию) + i3 (альтернатива), polybar, rofi, picom.
@@ -16,7 +18,7 @@
 - [x] Загрузчики Syslinux (BIOS) и systemd-boot (UEFI), фирменный splash
 - [x] Профиль приведён к archiso 92 (`bootmodes`, `bootstrap_packages`, mkinitcpio-archiso)
 - [x] Первый ISO собран локально: `build/out/jarvisos-*.iso` (~1.3 ГБ)
-- [ ] Проверка ISO в QEMU
+- [x] Проверка ISO в QEMU: загрузка, polybar и все шесть иконок рабочего стола
 - [ ] Перенос HUD-элементов из прототипа в polybar/темы окон
 
 > Сборка требует Arch Linux или контейнера `archlinux`.
@@ -67,7 +69,8 @@ chmod +x build/*.sh
 
 GitHub Actions запускается вручную (`workflow_dispatch`) или при пуше в `main`
 с изменениями в `prototype/`, `build/` или самом workflow. ISO прикрепляется
-к артефакту, а при теге — к релизу.
+к артефакту, а при теге — к релизу. Описание релиза берётся из `RELEASE.md`
+(перед новым тегом обновите в нём версию и контрольную сумму).
 
 ## Полезное
 
