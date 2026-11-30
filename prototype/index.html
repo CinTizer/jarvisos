@@ -74,6 +74,7 @@
 
 <!-- ============ DESKTOP ============ -->
 <div id="desktop" class="desktop" aria-hidden="true">
+  <div class="aurora"></div>
   <div class="grid-bg"></div>
   <div class="vignette"></div>
   <div class="scanline"></div>
@@ -94,6 +95,11 @@
       </div>
       <div class="topbar__sep"></div>
       <div class="topbar__chip"><span class="dot dot--green"></span> СИСТЕМА АКТИВНА</div>
+      <div class="workspaces" title="Рабочие пространства">
+        <button class="is-active" data-workspace="1" title="Рабочее пространство 1"></button>
+        <button data-workspace="2" title="Рабочее пространство 2"></button>
+        <button data-workspace="3" title="Рабочее пространство 3"></button>
+      </div>
     </div>
 
     <div class="topbar__center">
@@ -143,6 +149,17 @@
       <span class="desk-icon__img"><svg><use href="#i-trash"/></svg></span>
       <span class="desk-icon__name">Корзина</span>
     </button>
+  </nav>
+
+  <!-- DOCK -->
+  <nav class="dock" aria-label="Док JARVIS OS">
+    <button class="dock__btn" data-window="browser" title="Браузер"><svg><use href="#i-firefox"/></svg></button>
+    <button class="dock__btn" data-window="files" title="Проводник"><svg><use href="#i-files"/></svg></button>
+    <button class="dock__btn" data-window="office" title="JARVIS Office"><svg><use href="#i-office"/></svg></button>
+    <button class="dock__btn" data-window="terminal" title="Терминал"><svg><use href="#i-terminal"/></svg></button>
+    <button class="dock__btn" data-window="settings" title="Настройки"><svg><use href="#i-settings"/></svg></button>
+    <div class="dock__sep"></div>
+    <button class="dock__btn" data-window="trash" title="Корзина"><svg><use href="#i-trash"/></svg></button>
   </nav>
 
   <!-- CENTER STAGE -->

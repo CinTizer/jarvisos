@@ -17,8 +17,9 @@ Live ISO на базе Arch Linux с интерфейсом в стиле Тон
 ## ✨ Что внутри
 
 - **HUD в стиле Старка** — графитовая тема, золотое свечение, дуги арк-реактора и hex-сетка.
+- **Док и рабочие пространства** — быстрый запуск приложений и три независимых экрана в прототипе интерфейса.
 - **Живой рабочий стол** — Firefox, Проводник, Магазин, Терминал, Офис, Настройки и Install JARVIS.
-- **JARVIS Office** — J.DOC, J.SHEET, J.PRESENT и единый хаб приложений.
+- **JARVIS Office** — J.DOC, J.SHEET, J.PRESENT и единый хаб приложений с обновлёнными карточками и панелями.
 - **X11-стек** — Openbox по умолчанию, i3 как альтернатива, polybar, rofi и picom.
 - **Установка на диск** — `jarvis-install` запускает archinstall с готовым конфигом JARVIS.
 - **Две загрузки** — Syslinux для BIOS и systemd-boot для UEFI с фирменным splash.
@@ -71,6 +72,9 @@ sudo dd if=jarvisos-*.iso of=/dev/sdX bs=4M status=progress conv=fsync
 - Установленная система использует LightDM, а не root-автологин live-образа.
 
 ---
+
+Хотите помочь? Загляните в [CONTRIBUTING.md](https://github.com/CinTizer/jarvisos/blob/main/CONTRIBUTING.md)
+и [список контрибуторов](https://github.com/CinTizer/jarvisos/blob/main/CONTRIBUTORS.md).
 
 Неофициальный фанатский проект, не связанный с Marvel Studios или STARK Industries.
 Подробности и исходный код — в [репозитории](https://github.com/CinTizer/jarvisos).

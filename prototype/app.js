@@ -1,5 +1,6 @@
 /* ============================================================
-   J.A.R.V.I.S. OS — desktop prototype v2 logic
+   J.A.R.V.I.S. OS — desktop prototype v3 logic
+   Dock, workspaces and the J.A.R.V.I.S. Office suite
    ============================================================ */
 
 const $  = (s, r = document) => r.querySelector(s);
@@ -25,7 +26,12 @@ const bootTimer = setInterval(() => {
 }, 380);
 
 $('#bootSkip').addEventListener('click', finishBoot);
-if (new URLSearchParams(location.search).has('noboot')) { clearInterval(bootTimer); finishBoot(); }
+const previewParams = new URLSearchParams(location.search);
+if (previewParams.has('noboot')) {
+  document.body.classList.add('no-boot');
+  clearInterval(bootTimer);
+  finishBoot();
+}
 
 function finishBoot() {
   clearInterval(bootTimer);
@@ -190,15 +196,34 @@ const windowContents = {
 
   office: () => `
     <div class="office-hub">
-      <div class="office-app" data-office-app="doc"><i>▤</i><b>J.DOC</b><small>РЕДАКТОР ДОКУМЕНТОВ</small></div>
-      <div class="office-app" data-office-app="sheet"><i>▦</i><b>J.SHEET</b><small>ЭЛЕКТРОННАЯ ТАБЛИЦА</small></div>
-      <div class="office-app" data-office-app="pres"><i>▧</i><b>J.PRESENT</b><small>ПРЕЗЕНТАЦИИ</small></div>
+      <div class="office-hero">
+        <div class="office-hero__eyebrow">STARK INDUSTRIES // PRODUCTIVITY SUITE</div>
+        <h2>J.A.R.V.I.S. OFFICE</h2>
+        <p>Три приложения, единая графическая подсистема и локальное хранилище ARK. Выберите инструмент — я подготовлю рабочее пространство.</p>
+        <div class="office-hero__chips">
+          <span class="chip">ARK SYNC</span><span class="chip">AES-256</span><span class="chip">OFFLINE READY</span><span class="chip">v9.4.2</span>
+        </div>
+      </div>
+      <div class="office-apps">
+        <button class="office-app" data-office-app="doc">
+          <span class="office-app__icon">▤</span>
+          <span><b>J.DOC</b><small>РЕДАКТОР ДОКУМЕНТОВ</small></span>
+        </button>
+        <button class="office-app office-app--sheet" data-office-app="sheet">
+          <span class="office-app__icon">▦</span>
+          <span><b>J.SHEET</b><small>ЭЛЕКТРОННАЯ ТАБЛИЦА</small></span>
+        </button>
+        <button class="office-app office-app--pres" data-office-app="pres">
+          <span class="office-app__icon">▧</span>
+          <span><b>J.PRESENT</b><small>ПРЕЗЕНТАЦИИ</small></span>
+        </button>
+      </div>
     </div>
     <div class="office-recent">
       <span>НЕДАВНИЕ ДОКУМЕНТЫ</span>
-      <div>Отчёт_по_реактору.jdoc<b>08:42</b></div>
-      <div>Схема_ARK-9.jsheet<b>08:31</b></div>
-      <div>Презентация_проекта.jpresent<b>ВЧЕРА</b></div>
+      <button class="recent-row" data-office-app="doc"><i>▤</i><span>Отчёт_по_реактору.jdoc</span><small>08:42</small><b>ОТКРЫТЬ</b></button>
+      <button class="recent-row" data-office-app="sheet"><i>▦</i><span>Схема_ARK-9.jsheet</span><small>08:31</small><b>ОТКРЫТЬ</b></button>
+      <button class="recent-row" data-office-app="pres"><i>▧</i><span>Презентация_проекта.jpresent</span><small>ВЧЕРА</small><b>ОТКРЫТЬ</b></button>
     </div>`,
 
   doc: () => `
@@ -208,10 +233,16 @@ const windowContents = {
         <div class="ribbon__tools">
           <select data-doc-font><option>Rajdhani</option><option>Orbitron</option><option>Share Tech Mono</option></select>
           <select data-doc-size><option value="2">12</option><option value="3" selected>14</option><option value="4">18</option><option value="5">24</option><option value="6">32</option></select>
+          <select data-doc-zoom title="Масштаб"><option value="14" selected>100%</option><option value="16">115%</option><option value="18">130%</option></select>
           <span class="ribbon__sep"></span>
           <button class="ribbon__btn" data-doc-cmd="bold" title="Полужирный"><b>Ж</b></button>
           <button class="ribbon__btn" data-doc-cmd="italic" title="Курсив"><i>К</i></button>
           <button class="ribbon__btn" data-doc-cmd="underline" title="Подчёркнутый"><u>Ч</u></button>
+          <span class="ribbon__sep"></span>
+          <button class="color-dot" data-doc-color="#ffb63d" style="background:#ffb63d" title="Золотой"></button>
+          <button class="color-dot" data-doc-color="#48e2ff" style="background:#48e2ff" title="Циан"></button>
+          <button class="color-dot" data-doc-color="#5cffb1" style="background:#5cffb1" title="Зелёный"></button>
+          <button class="color-dot" data-doc-color="#dceaf2" style="background:#dceaf2" title="Белый"></button>
           <span class="ribbon__sep"></span>
           <button class="ribbon__btn" data-doc-cmd="justifyLeft" title="По левому краю">◧</button>
           <button class="ribbon__btn" data-doc-cmd="justifyCenter" title="По центру">◫</button>
@@ -220,6 +251,7 @@ const windowContents = {
           <button class="ribbon__btn ribbon__save" data-doc-save>СОХРАНИТЬ</button>
         </div>
       </div>
+      <div class="doc-ruler"></div>
       <div class="doc-page" contenteditable="true" spellcheck="false">
         <h2>ОТЧЁТ О СОСТОЯНИИ СИСТЕМЫ</h2>
         <p>Подразделение: Stark Industries // Ark Systems</p>
@@ -231,7 +263,7 @@ const windowContents = {
         </ul>
         <p>Рекомендация: продолжить штатный режим эксплуатации.</p>
       </div>
-      <div class="office-status"><span>J.DOC // ФОРМАТ .JDOC</span><span id="docWords">— СЛОВ</span></div>
+      <div class="office-status"><span>J.DOC // ФОРМАТ .JDOC</span><span id="docWords">— СЛОВ</span><span id="docZoom">МАСШТАБ 100%</span></div>
     </div>`,
 
   sheet: () => {
@@ -251,7 +283,8 @@ const windowContents = {
       rows.push(`<tr><th>${r + 1}</th>${cols.map((c, i) => {
         const v = (data[r] && data[r][i]) || '';
         const numeric = v && /^\d/.test(v) ? ' data-num' : '';
-        return `<td data-cell="${c}${r + 1}"${numeric}>${v}</td>`;
+        const status = i === 3 && v ? ' data-status="ok"' : '';
+        return `<td data-cell="${c}${r + 1}"${numeric}${status}>${v}</td>`;
       }).join('')}</tr>`);
     }
     return `
@@ -269,6 +302,11 @@ const windowContents = {
           <table class="sheet-table"><thead><tr><th></th>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>
         </div>
         <div class="sheet-sum"><span>Σ СУММА СТОЛБЦА B</span><b id="sheetSum">—</b></div>
+        <div class="sheet-tabs">
+          <button class="sheet-tab is-active" data-sheet-tab="ARK-9">ARK-9 // ОСНОВНОЙ</button>
+          <button class="sheet-tab" data-sheet-tab="ЛОГИ">ЛОГИ</button>
+          <button class="sheet-tab" data-sheet-tab="РЕЗЕРВ">РЕЗЕРВ</button>
+        </div>
       </div>`;
   },
 
@@ -286,8 +324,9 @@ const windowContents = {
             <button data-pres-nav="prev">← НАЗАД</button>
             <button data-pres-nav="next">ВПЕРЁД →</button>
             <button data-pres-add>+ СЛАЙД</button>
-            <span id="presCount" style="margin-left:auto;align-self:center;font:10px var(--font-mono);color:var(--muted-2)"></span>
+            <span id="presCount"></span>
           </div>
+          <div class="pres-progress"><i id="presProgress"></i></div>
         </div>
       </div>
     </div>`,
@@ -342,23 +381,46 @@ const titles = {
   doc:'J.DOC // РЕДАКТОР', sheet:'J.SHEET // ТАБЛИЦА', pres:'J.PRESENT // ПРЕЗЕНТАЦИЯ'
 };
 
+/* ---------------- WORKSPACES ---------------- */
+let activeWorkspace = 1;
+$$('.workspaces button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeWorkspace = Number(btn.dataset.workspace);
+    $$('.workspaces button').forEach(b => b.classList.toggle('is-active', b === btn));
+    $$('.window').forEach(win => {
+      win.classList.toggle('is-offworkspace', Number(win.dataset.workspace || 1) !== activeWorkspace);
+    });
+    toast(`РАБОЧЕЕ ПРОСТРАНСТВО ${activeWorkspace} АКТИВНО`, 1700);
+  });
+});
+
 /* ---------------- WINDOWS ---------------- */
 let zIndex = 110;
 
 function openWindow(type) {
   let win = $(`.window[data-type="${type}"]`);
-  if (win) { focusWindow(win); return win; }
+  if (win) {
+    delete win.dataset.min;
+    win.dataset.workspace = String(activeWorkspace);
+    win.classList.remove('is-offworkspace');
+    focusWindow(win);
+    return win;
+  }
 
   const count = $$('.window').length;
+  const isOffice = ['office', 'doc', 'sheet', 'pres'].includes(type);
+  const winWidth = isOffice ? 840 : 580;
   win = document.createElement('div');
   win.className = 'window';
   win.dataset.type = type;
-  win.style.left = Math.max(70, Math.min(window.innerWidth - 640, 250 + count * 36)) + 'px';
-  win.style.top  = Math.max(82, Math.min(window.innerHeight - 470, 110 + count * 28)) + 'px';
+  win.dataset.workspace = String(activeWorkspace);
+  win.style.left = Math.max(70, Math.min(window.innerWidth - winWidth - 30, 230 + count * 32)) + 'px';
+  win.style.top  = Math.max(82, Math.min(window.innerHeight - 470, 104 + count * 26)) + 'px';
   win.innerHTML = `
     <div class="window__bar">
       <span class="window__title">${titles[type] || type.toUpperCase()}</span>
       <div class="window__ctl">
+        <button class="window__btn" data-act="max" title="Развернуть">▢</button>
         <button class="window__btn" data-act="min" title="Свернуть">—</button>
         <button class="window__btn window__btn--close" data-act="close" title="Закрыть">✕</button>
       </div>
@@ -395,7 +457,7 @@ function openWindow(type) {
     page.addEventListener('input', countWords);
     countWords();
     win.addEventListener('mousedown', e => {
-      if (e.target.closest('[data-doc-cmd]')) e.preventDefault();
+      if (e.target.closest('[data-doc-cmd], [data-doc-color]')) e.preventDefault();
     });
     $$('[data-doc-cmd]', win).forEach(btn => btn.addEventListener('click', () => {
       page.focus();
@@ -413,6 +475,16 @@ function openWindow(type) {
       document.execCommand('styleWithCSS', false, true);
       document.execCommand('fontSize', false, e.target.value);
     });
+    $('[data-doc-zoom]', win).addEventListener('change', e => {
+      const base = Number(e.target.value);
+      page.style.fontSize = base + 'px';
+      $('#docZoom', win).textContent = 'МАСШТАБ ' + ({ 14: 100, 16: 115, 18: 130 }[base] || 100) + '%';
+    });
+    $$('[data-doc-color]', win).forEach(dot => dot.addEventListener('click', () => {
+      page.focus();
+      document.execCommand('styleWithCSS', false, true);
+      document.execCommand('foreColor', false, dot.dataset.docColor);
+    }));
   }
 
   /* --- J.SHEET --- */
@@ -447,6 +519,10 @@ function openWindow(type) {
       selected = null; addr.textContent = '—'; formula.value = ''; recalc();
       toast('ТАБЛИЦА ОЧИЩЕНА', 2000);
     });
+    $$('[data-sheet-tab]', win).forEach(tab => tab.addEventListener('click', () => {
+      $$('[data-sheet-tab]', win).forEach(t => t.classList.toggle('is-active', t === tab));
+      toast(`ЛИСТ ${tab.dataset.sheetTab.toUpperCase()} АКТИВЕН`, 1500);
+    }));
     recalc();
   }
 
@@ -460,12 +536,16 @@ function openWindow(type) {
       { title: 'ИТОГИ', items: ['Все системы стабильны', 'Угроз не обнаружено', 'Готов к развёртыванию'] }
     ];
     const thumbs = $('#presThumbs', win), slide = $('#presSlide', win), counter = $('#presCount', win);
+    const progress = $('#presProgress', win);
     const render = () => {
       thumbs.innerHTML = slides.map((s, i) =>
         `<div class="pres-thumb ${i === current ? 'is-active' : ''}" data-pres-slide="${i}">${String(i + 1).padStart(2, '0')} // ${escapeHtml(s.title.slice(0, 14))}</div>`).join('');
       slide.innerHTML = `<h3 contenteditable="true">${escapeHtml(slides[current].title)}</h3>
-        <ul contenteditable="true">${slides[current].items.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`;
-      counter.textContent = `${current + 1} / ${slides.length}`;
+        <ul contenteditable="true">${slides[current].items.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+        <span class="pres-slide__brand">STARK INDUSTRIES // ARK SYSTEMS</span>
+        <span class="pres-slide__num">${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}</span>`;
+      counter.textContent = `СЛАЙД ${current + 1} ИЗ ${slides.length}`;
+      progress.style.width = Math.round(((current + 1) / slides.length) * 100) + '%';
       $('h3', slide).addEventListener('input', e => { slides[current].title = e.target.textContent; });
       $('ul', slide).addEventListener('input', e => {
         slides[current].items = e.target.innerText.split('\n').map(s => s.trim()).filter(Boolean);
@@ -506,6 +586,8 @@ function terminalAnswer(cmd, win) {
     { text:'  store    — магазин приложений' },
     { text:'  office   — офисный пакет' },
     { text:'  doc      — редактор документов' },
+    { text:'  sheet    — электронные таблицы' },
+    { text:'  pres     — презентации' },
     { text:'  theme    — сменить подсветку' },
     { text:'  clear    — очистить экран' },
     { text:'  whoami   — текущий пользователь' }
@@ -521,6 +603,8 @@ function terminalAnswer(cmd, win) {
   if (/^(store|магазин)$/.test(cmd)) { openWindow('store'); return [{ text:'Магазин приложений открыт.', cls:'term__line--sys' }]; }
   if (/^(office|офис)$/.test(cmd)) { openWindow('office'); return [{ text:'Пакет J.A.R.V.I.S. OFFICE открыт.', cls:'term__line--sys' }]; }
   if (/^(doc|документ)$/.test(cmd)) { openWindow('doc'); return [{ text:'J.DOC открыт.', cls:'term__line--sys' }]; }
+  if (/^(sheet|таблица)$/.test(cmd)) { openWindow('sheet'); return [{ text:'J.SHEET открыт.', cls:'term__line--sys' }]; }
+  if (/^(pres|презентация)$/.test(cmd)) { openWindow('pres'); return [{ text:'J.PRESENT открыт.', cls:'term__line--sys' }]; }
   if (/^(clear|cls|очистить)$/.test(cmd)) { $('#termOut', win).innerHTML = ''; return []; }
   return [{ text:`bash: ${cmd}: команда не найдена. Введите help.`, cls:'term__line--err' }];
 }
@@ -555,7 +639,12 @@ $('#windows').addEventListener('click', e => {
   if (btn) {
     const win = btn.closest('.window');
     if (btn.dataset.act === 'close') win.remove();
-    if (btn.dataset.act === 'min') win.style.display = 'none';
+    if (btn.dataset.act === 'min') win.dataset.min = '1';
+    if (btn.dataset.act === 'max') {
+      const maxed = win.classList.toggle('is-max');
+      btn.textContent = maxed ? '❐' : '▢';
+      btn.title = maxed ? 'Восстановить' : 'Развернуть';
+    }
     return;
   }
   if (e.target.matches('[data-toggle]')) { e.target.classList.toggle('is-on'); return; }
@@ -572,7 +661,7 @@ $('#windows').addEventListener('click', e => {
   }
 });
 
-$$('.desk-icon').forEach(icon => {
+$$('.desk-icon, .dock__btn').forEach(icon => {
   icon.addEventListener('dblclick', () => openWindow(icon.dataset.window));
   icon.addEventListener('click', () => openWindow(icon.dataset.window));
 });
@@ -593,6 +682,12 @@ setTimeout(() => {
 }, 4200);
 
 /* deep links for desktop launchers: ?noboot&office, ?noboot&store, etc. */
-const previewParams = new URLSearchParams(location.search);
 ['browser','files','store','office','doc','sheet','pres','terminal','settings','trash','core','diag']
   .forEach(t => { if (previewParams.has(t)) openWindow(t); });
+if (previewParams.has('max')) {
+  $$('.window').forEach(win => {
+    win.classList.add('is-max');
+    const btn = $('.window__btn[data-act="max"]', win);
+    if (btn) { btn.textContent = '❐'; btn.title = 'Восстановить'; }
+  });
+}
